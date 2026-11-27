@@ -153,6 +153,7 @@
   .vacio { padding: 28px; text-align: center; color: var(--suave); }
   .bajo-tabla { margin-top: 12px; color: var(--suave); font-size: 15px; }
   .niveles-info { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+  #btn-pdf[aria-busy="true"] { opacity: .7; cursor: progress; }
   .niveles-info span { font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px; color: #fff; }
 
 
@@ -223,6 +224,7 @@
     .flotante span { display: none; }
     .flotante { padding: 0 16px; }
     .datos { gap: 22px; }
+    #btn-pdf { width: 100%; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 </style>
@@ -254,7 +256,7 @@
     <h1>Bases para tortas, <span>directo de fábrica.</span></h1>
     <p>Bases lisas cortadas a láser en MDF, en blanco o negro. Desde 200 bases combinando formas, medidas y colores como quieras.</p>
     <div class="acciones">
-      <a class="btn btn-rojo" href="#precios">Ver lista mayorista</a>
+      <a class="btn btn-rojo" href="#lista">Ver lista mayorista</a>
       <a class="btn btn-borde-azul" href="#pedido">Cotizar por WhatsApp</a>
     </div>
     <div class="datos">
@@ -307,7 +309,7 @@
   <!-- LISTA DE PRECIOS -->
   <section id="precios" class="clara">
     <div class="wrap">
-      <div class="sec-tit">
+      <div class="sec-tit" id="lista">
         <div class="ojo"><span class="laser" aria-hidden="true"></span>Lista de precios</div>
         <h2>Buscá tu medida</h2>
         <p>Precios mayoristas unitarios (por base), desde 200 bases lisas, sin logo. Es el mismo precio para todas las formas y colores.</p>
@@ -319,6 +321,10 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 1 0 4.9 14.3l5.4 5.4 1.4-1.4-5.4-5.4A8 8 0 0 0 10 2Zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12Z"/></svg>
           <input id="buscar" type="search" inputmode="numeric" placeholder="Buscá una medida, ej: 25" autocomplete="off">
         </label>
+        <button class="btn btn-borde-azul" type="button" id="btn-pdf">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16l-5.7-5.7 1.4-1.4 3.3 3.3V3ZM5 18h14v2H5v-2Z"/></svg>
+          <span>Descargar lista en PDF</span>
+        </button>
       </div>
 
       <div class="tabla"><div class="tabla-scroll">
@@ -546,6 +552,175 @@
     armarMenu(); armarFormas(); armarCarrusel(); armarMayoristas(); armarContacto();
     $('buscar').addEventListener('input', e => { estado.busca = e.target.value; pintarLista(); });
     pintarLista();
+    $('btn-pdf').addEventListener('click', exportarPdf);
+    // El contenido se arma después de cargar: si el link trae #lista (u otro ancla), volver a ir ahí.
+    if (location.hash.length > 1) {
+      const destino = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (destino) requestAnimationFrame(() => destino.scrollIntoView({ behavior: 'instant', block: 'start' }));
+    }
+  }
+
+  /* ---------- PDF de la lista ---------- */
+  const cargarScript = (src) => new Promise((ok, mal) => {
+    if (window.jspdf) return ok();
+    const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = mal; document.head.appendChild(s);
+  });
+  const base64 = (buf) => {
+    const b = new Uint8Array(buf); let t = '';
+    for (let i = 0; i < b.length; i += 0x8000) t += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000));
+    return btoa(t);
+  };
+  // Carga una imagen y la pasa a JPEG/PNG (jsPDF no lee webp). cuadrado = recorte al centro.
+  const imagen = (src, { lado = 0, alto = 0, tipo = 'image/jpeg' } = {}) => new Promise((ok) => {
+    const im = new Image(); im.crossOrigin = 'anonymous';
+    im.onload = () => {
+      try {
+        const c = document.createElement('canvas'), x = c.getContext('2d');
+        if (lado) {
+          const m = Math.min(im.naturalWidth, im.naturalHeight);
+          c.width = c.height = lado;
+          x.fillStyle = '#fff'; x.fillRect(0, 0, lado, lado);
+          x.drawImage(im, (im.naturalWidth - m) / 2, (im.naturalHeight - m) / 2, m, m, 0, 0, lado, lado);
+        } else {
+          c.height = alto; c.width = Math.round(im.naturalWidth * alto / im.naturalHeight);
+          x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+          x.drawImage(im, 0, 0, c.width, c.height);
+        }
+        ok({ data: c.toDataURL(tipo, 0.86), w: c.width, h: c.height });
+      } catch (e) { ok(null); }
+    };
+    im.onerror = () => ok(null);
+    im.src = src;
+  });
+
+  async function exportarPdf() {
+    const btn = $('btn-pdf'), txt = btn.querySelector('span');
+    if (btn.getAttribute('aria-busy') === 'true') return;
+    btn.setAttribute('aria-busy', 'true'); txt.textContent = 'Armando el PDF…';
+    try {
+      const pdfCfg = cfg.pdf || {};
+      const [, fuentes, logo, fotos] = await Promise.all([
+        cargarScript('assets/vendor/jspdf.umd.min.js'),
+        Promise.all(['Regular', 'Bold', 'ExtraBold'].map(p => fetch(`assets/fonts/Montserrat-${p}.ttf`).then(r => r.arrayBuffer()).then(base64))),
+        imagen(cfg.logo, { alto: 220, tipo: 'image/png' }),
+        Promise.all((pdfCfg.fotos || []).map(f => imagen(f.src, { lado: 520 }).then(i => i && { ...i, texto: f.texto })))
+      ]);
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+      ['Regular', 'Bold', 'ExtraBold'].forEach((p, i) => {
+        doc.addFileToVFS(`M-${p}.ttf`, fuentes[i]);
+        doc.addFont(`M-${p}.ttf`, 'M', p === 'Regular' ? 'normal' : p.toLowerCase());
+      });
+      const ROJO = '#c0392b', AZUL = '#2c3e50', SUAVE = '#64707d', LINEA = '#e5e9ee', TINTE = '#eaf0f5';
+      const NIV = { bronce: '#9a6534', plata: '#5d6b78', oro: '#a8801c' };
+      const W = 210, M = 14, ANCHO = W - 2 * M;
+      const fuente = (peso, tam, color) => { doc.setFont('M', peso); doc.setFontSize(tam); doc.setTextColor(color); };
+
+      // Encabezado: logo, título, fecha y las líneas láser del logo
+      let y = 12;
+      if (logo) { const h = 17; doc.addImage(logo.data, 'PNG', M, y, h * logo.w / logo.h, h); }
+      doc.setFillColor(ROJO);
+      for (let i = 0; i < 6; i++) doc.rect(W - M - 34 + i * 4, y + 1 + i * 2.6, 34 - i * 4, 1.1, 'F');
+      fuente('extrabold', 19, AZUL);
+      doc.text(pdfCfg.titulo || 'Lista de precios mayorista', W - M - 40, y + 8, { align: 'right' });
+      const f = new Date(datos.actualizado + 'T12:00:00');
+      fuente('normal', 9.5, SUAVE);
+      doc.text('Actualizada el ' + f.toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' }), W - M - 40, y + 14, { align: 'right' });
+      y += 23;
+
+      // Banda roja
+      doc.setFillColor(ROJO); doc.roundedRect(M, y, ANCHO, 9, 2, 2, 'F');
+      fuente('bold', 9.5, '#ffffff');
+      doc.text(`Bases para tortas en MDF cortadas a láser · Directo de fábrica · ${pdfCfg.ubicacion || 'Villa María, Córdoba'}`, W / 2, y + 5.9, { align: 'center' });
+      y += 15;
+      fuente('normal', 9.5, '#1f2a35');
+      doc.text(doc.splitTextToSize(`Precio unitario por base, en pesos. Desde ${cfg.mayorista_desde} bases lisas, sin logo, combinando formas, medidas y colores (blanco o negro). Es el mismo precio para todas las formas.`, ANCHO), M, y);
+      y += 11;
+
+      // Tabla en dos columnas (para que entre en una hoja)
+      const filas = datos.medidas, mitad = Math.ceil(filas.length / 2), gap = 6;
+      const anchoBloque = (ANCHO - gap) / 2, colMed = 19, colNiv = (anchoBloque - colMed) / cfg.niveles.length;
+      const altoFila = Math.min(6.2, 120 / mitad), altoHead = 11;
+      [filas.slice(0, mitad), filas.slice(mitad)].forEach((bloque, b) => {
+        const x0 = M + b * (anchoBloque + gap);
+        doc.setFillColor(AZUL); doc.rect(x0, y, colMed, altoHead, 'F');
+        fuente('bold', 8, '#ffffff'); doc.text('MEDIDA', x0 + 3, y + 6.7);
+        cfg.niveles.forEach((nv, i) => {
+          const x = x0 + colMed + i * colNiv;
+          doc.setFillColor(NIV[nv.id] || AZUL); doc.rect(x, y, colNiv, altoHead, 'F');
+          fuente('bold', 8.5, '#ffffff'); doc.text(nv.nombre.toUpperCase(), x + colNiv - 2.5, y + 4.8, { align: 'right' });
+          fuente('normal', 6.3, '#ffffff'); doc.text(nv.rango.replace(' bases', '').replace(' o más', '+'), x + colNiv - 2.5, y + 8.6, { align: 'right' });
+        });
+        bloque.forEach((m, r) => {
+          const yy = y + altoHead + r * altoFila;
+          if (r % 2) { doc.setFillColor('#f6f8fa'); doc.rect(x0, yy, anchoBloque, altoFila, 'F'); }
+          doc.setDrawColor(LINEA); doc.setLineWidth(0.2); doc.line(x0, yy + altoFila, x0 + anchoBloque, yy + altoFila);
+          fuente('bold', 9.5, AZUL); doc.text(`${m.cm} cm`, x0 + 3, yy + altoFila / 2 + 1.3);
+          cfg.niveles.forEach((nv, i) => {
+            const x = x0 + colMed + (i + 1) * colNiv - 2.5, v = m[nv.id];
+            if (v) { fuente('normal', 9.5, '#1f2a35'); doc.text(pesos(v), x, yy + altoFila / 2 + 1.3, { align: 'right' }); }
+            else { fuente('normal', 8, SUAVE); doc.text('Consultar', x, yy + altoFila / 2 + 1.3, { align: 'right' }); }
+          });
+        });
+      });
+      y += altoHead + mitad * altoFila + 6;
+
+      // Niveles
+      fuente('normal', 8.5, SUAVE);
+      doc.text('El nivel depende de la cantidad total del pedido, sumando todas las formas, medidas y colores:', M, y);
+      y += 3;
+      let xc = M;
+      cfg.niveles.forEach(nv => {
+        const t = `${nv.nombre}: ${nv.rango}`; fuente('bold', 8.5, '#ffffff');
+        const w = doc.getTextWidth(t) + 8;
+        doc.setFillColor(NIV[nv.id] || AZUL); doc.roundedRect(xc, y, w, 6.5, 3.2, 3.2, 'F');
+        doc.text(t, xc + 4, y + 4.4); xc += w + 3;
+      });
+      y += 13;
+
+      // Fotos de diseños
+      const ok = fotos.filter(Boolean).slice(0, 4);
+      if (ok.length) {
+        fuente('extrabold', 12, AZUL); doc.text('Algunos de nuestros diseños', M, y);
+        doc.setFillColor(ROJO); doc.rect(M, y + 2, 14, 1, 'F');
+        y += 6;
+        const n = 4, g = 4, lado = (ANCHO - g * (n - 1)) / n;
+        ok.forEach((ft, i) => {
+          const x = M + i * (lado + g);
+          doc.addImage(ft.data, 'JPEG', x, y, lado, lado);
+          doc.setDrawColor(LINEA); doc.setLineWidth(0.3); doc.roundedRect(x, y, lado, lado, 1.5, 1.5, 'S');
+          if (ft.texto) { fuente('bold', 8.5, AZUL); doc.text(ft.texto, x + lado / 2, y + lado + 4.5, { align: 'center' }); }
+        });
+        y += lado + 9;
+      }
+
+      // Datos de contacto
+      const alto = 24, wa = numWa();
+      doc.setFillColor(AZUL); doc.roundedRect(M, y, ANCHO, alto, 3, 3, 'F');
+      fuente('extrabold', 12, '#ffffff'); doc.text('Rec Láser', M + 6, y + 8);
+      fuente('normal', 8.5, '#dfe6ee');
+      doc.text(doc.splitTextToSize(`${pdfCfg.ubicacion || 'Villa María, Córdoba'}. ${pdfCfg.envios || 'Envíos a todo el país. El flete se paga aparte.'}`, 70), M + 6, y + 13.5);
+      const datosC = [];
+      if (wa) datosC.push(['WhatsApp', '+' + wa.replace(/^54(\d{3})(\d{3})(\d{4})$/, '54 $1 $2-$3'), `https://wa.me/${wa}`]);
+      if (cfg.contacto.instagram) datosC.push(['Instagram', '@' + cfg.contacto.instagram.replace(/\/$/, '').split('/').pop(), cfg.contacto.instagram]);
+      if (cfg.contacto.tienda) datosC.push(['Tienda online', cfg.contacto.tienda.replace(/^https?:\/\//, ''), cfg.contacto.tienda]);
+      datosC.push(['Lista online', 'paulozzt.github.io/rec-lista-precios', location.href.split('#')[0] + '#lista']);
+      datosC.forEach(([k, v, url], i) => {
+        const yy = y + 6 + i * 4.6, x = M + 88;
+        fuente('bold', 8.5, '#ffffff'); doc.text(k, x, yy);
+        fuente('normal', 8.5, '#ffffff'); doc.textWithLink(v, x + 24, yy, { url });
+      });
+      y += alto + 6;
+      fuente('normal', 7.5, SUAVE);
+      doc.text('Precios de referencia en pesos, por base. Pueden cambiar sin aviso: confirmalos al cotizar por WhatsApp.', W / 2, Math.min(y, 290), { align: 'center' });
+
+      doc.save(`Lista-mayorista-Rec-Laser-${datos.actualizado}.pdf`);
+    } catch (e) {
+      console.error(e);
+      alert('No se pudo armar el PDF. Probá de nuevo en un rato.');
+    } finally {
+      btn.removeAttribute('aria-busy'); txt.textContent = 'Descargar lista en PDF';
+    }
   }
 
   Promise.all([

@@ -1,222 +1,222 @@
 {
- "actualizado": "2026-10-25",
+ "actualizado": "2026-11-27",
  "mock": false,
  "medidas": [
   {
    "cm": 10,
-   "bronce": 612,
-   "plata": 499,
-   "oro": 442
+   "bronce": 631,
+   "plata": 514,
+   "oro": 456
   },
   {
    "cm": 11,
-   "bronce": 627,
-   "plata": 509,
-   "oro": 448
+   "bronce": 646,
+   "plata": 525,
+   "oro": 462
   },
   {
    "cm": 12,
-   "bronce": 670,
-   "plata": 563,
-   "oro": 494
+   "bronce": 691,
+   "plata": 580,
+   "oro": 509
   },
   {
    "cm": 13,
-   "bronce": 736,
-   "plata": 608,
-   "oro": 537
+   "bronce": 759,
+   "plata": 627,
+   "oro": 554
   },
   {
    "cm": 14,
-   "bronce": 777,
-   "plata": 650,
-   "oro": 574
+   "bronce": 801,
+   "plata": 670,
+   "oro": 592
   },
   {
    "cm": 15,
-   "bronce": 821,
-   "plata": 663,
-   "oro": 583
+   "bronce": 846,
+   "plata": 683,
+   "oro": 601
   },
   {
    "cm": 16,
-   "bronce": 861,
-   "plata": 704,
-   "oro": 622
+   "bronce": 887,
+   "plata": 726,
+   "oro": 641
   },
   {
    "cm": 17,
-   "bronce": 936,
-   "plata": 763,
-   "oro": 670
+   "bronce": 965,
+   "plata": 786,
+   "oro": 691
   },
   {
    "cm": 18,
-   "bronce": 1095,
-   "plata": 847,
-   "oro": 746
+   "bronce": 1128,
+   "plata": 873,
+   "oro": 769
   },
   {
    "cm": 19,
-   "bronce": 1136,
-   "plata": 878,
-   "oro": 772
+   "bronce": 1171,
+   "plata": 905,
+   "oro": 796
   },
   {
    "cm": 20,
-   "bronce": 1142,
-   "plata": 878,
-   "oro": 772
+   "bronce": 1177,
+   "plata": 905,
+   "oro": 796
   },
   {
    "cm": 21,
-   "bronce": 1148,
-   "plata": 935,
-   "oro": 822
+   "bronce": 1183,
+   "plata": 964,
+   "oro": 847
   },
   {
    "cm": 22,
-   "bronce": 1209,
-   "plata": 980,
-   "oro": 864
+   "bronce": 1246,
+   "plata": 1010,
+   "oro": 890
   },
   {
    "cm": 23,
-   "bronce": 1255,
-   "plata": 1020,
-   "oro": 897
+   "bronce": 1293,
+   "plata": 1051,
+   "oro": 924
   },
   {
    "cm": 24,
-   "bronce": 1315,
-   "plata": 1067,
-   "oro": 938
+   "bronce": 1355,
+   "plata": 1100,
+   "oro": 967
   },
   {
    "cm": 25,
-   "bronce": 1395,
-   "plata": 1131,
-   "oro": 999
+   "bronce": 1437,
+   "plata": 1165,
+   "oro": 1029
   },
   {
    "cm": 26,
-   "bronce": 1525,
-   "plata": 1240,
-   "oro": 1089
+   "bronce": 1571,
+   "plata": 1278,
+   "oro": 1122
   },
   {
    "cm": 27,
-   "bronce": 1655,
-   "plata": 1338,
-   "oro": 1181
+   "bronce": 1705,
+   "plata": 1379,
+   "oro": 1217
   },
   {
    "cm": 28,
-   "bronce": 1740,
-   "plata": 1405,
-   "oro": 1242
+   "bronce": 1793,
+   "plata": 1448,
+   "oro": 1280
   },
   {
    "cm": 29,
-   "bronce": 1888,
-   "plata": 1523,
-   "oro": 1341
+   "bronce": 1945,
+   "plata": 1569,
+   "oro": 1382
   },
   {
    "cm": 30,
-   "bronce": 2007,
-   "plata": 1625,
-   "oro": 1432
+   "bronce": 2068,
+   "plata": 1674,
+   "oro": 1475
   },
   {
    "cm": 31,
-   "bronce": 2320,
-   "plata": 1880,
-   "oro": 1653
+   "bronce": 2390,
+   "plata": 1937,
+   "oro": 1703
   },
   {
    "cm": 32,
-   "bronce": 2500,
-   "plata": 2021,
-   "oro": 1778
+   "bronce": 2575,
+   "plata": 2082,
+   "oro": 1832
   },
   {
    "cm": 33,
-   "bronce": 2647,
-   "plata": 2137,
-   "oro": 1882
+   "bronce": 2727,
+   "plata": 2202,
+   "oro": 1939
   },
   {
    "cm": 34,
-   "bronce": 2776,
-   "plata": 2248,
-   "oro": 1978
+   "bronce": 2860,
+   "plata": 2316,
+   "oro": 2038
   },
   {
    "cm": 35,
-   "bronce": 2943,
-   "plata": 2380,
-   "oro": 2094
+   "bronce": 3032,
+   "plata": 2452,
+   "oro": 2157
   },
   {
    "cm": 36,
-   "bronce": 3115,
-   "plata": 2519,
-   "oro": 2215
+   "bronce": 3209,
+   "plata": 2595,
+   "oro": 2282
   },
   {
    "cm": 37,
-   "bronce": 3275,
-   "plata": 2649,
-   "oro": 2329
+   "bronce": 3374,
+   "plata": 2729,
+   "oro": 2399
   },
   {
    "cm": 38,
-   "bronce": 3462,
-   "plata": 2794,
-   "oro": 2461
+   "bronce": 3566,
+   "plata": 2878,
+   "oro": 2535
   },
   {
    "cm": 39,
-   "bronce": 3694,
-   "plata": 2981,
-   "oro": 2624
+   "bronce": 3805,
+   "plata": 3071,
+   "oro": 2703
   },
   {
    "cm": 40,
-   "bronce": 3850,
-   "plata": 3110,
-   "oro": 2739
+   "bronce": 3966,
+   "plata": 3204,
+   "oro": 2822
   },
   {
    "cm": 41,
-   "bronce": 3924,
-   "plata": 3190,
-   "oro": 2807
+   "bronce": 4042,
+   "plata": 3286,
+   "oro": 2892
   },
   {
    "cm": 42,
-   "bronce": 3965,
-   "plata": 3267,
-   "oro": 2876
+   "bronce": 4084,
+   "plata": 3366,
+   "oro": 2963
   },
   {
    "cm": 43,
-   "bronce": 4158,
-   "plata": 3344,
-   "oro": 2943
+   "bronce": 4283,
+   "plata": 3445,
+   "oro": 3032
   },
   {
    "cm": 44,
-   "bronce": 4340,
-   "plata": 3421,
-   "oro": 3011
+   "bronce": 4471,
+   "plata": 3524,
+   "oro": 3102
   },
   {
    "cm": 45,
-   "bronce": 4555,
-   "plata": 3499,
-   "oro": 3081
+   "bronce": 4692,
+   "plata": 3604,
+   "oro": 3174
   }
  ]
 }

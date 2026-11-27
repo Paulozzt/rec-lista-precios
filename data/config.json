@@ -91,5 +91,29 @@
       "texto": "Precisión en cada pieza"
     }
   ],
-  "galeria_nota": "Fotos 2 a 5: de prueba, de Unsplash (licencia libre). Reemplazar por fotos reales de REC."
+  "galeria_nota": "Fotos 2 a 5: de prueba, de Unsplash (licencia libre). Reemplazar por fotos reales de REC.",
+  "pdf": {
+    "titulo": "Lista de precios mayorista",
+    "ubicacion": "Villa María, Córdoba",
+    "envios": "Envíos a todo el país por Andreani o Correo. El flete se paga aparte.",
+    "fotos": [
+      {
+        "src": "https://acdn-us.mitiendanube.com/stores/002/083/531/products/19-3058d186c7b8cfecfe17472278377435-640-0.webp",
+        "texto": "Redonda blanca"
+      },
+      {
+        "src": "https://acdn-us.mitiendanube.com/stores/002/083/531/products/21-163fc3fffd557c7cee17472279137927-640-0.webp",
+        "texto": "Cuadrada negra"
+      },
+      {
+        "src": "https://acdn-us.mitiendanube.com/stores/002/083/531/products/24-bddf3d7956edd269ea17473124272880-640-0.webp",
+        "texto": "Flor cerrada"
+      },
+      {
+        "src": "https://acdn-us.mitiendanube.com/stores/002/083/531/products/25-80904f830aa88a764b17473125146660-640-0.webp",
+        "texto": "Flor abierta"
+      }
+    ],
+    "fotos_nota": "Fotos de la tienda (Tiendanube). Se pueden cambiar por cualquier foto con la misma URL de Tiendanube."
+  }
 }
