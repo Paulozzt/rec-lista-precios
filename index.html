@@ -409,25 +409,18 @@
     }
     return c;
   };
-  const estrella = () => {
-    const p = [];
-    for (let i = 0; i < 10; i++) {
-      const r = i % 2 ? 19 : 44, a = -Math.PI / 2 + i * Math.PI / 5;
-      p.push(`${(50 + Math.cos(a) * r).toFixed(2)},${(52 + Math.sin(a) * r).toFixed(2)}`);
-    }
-    return `<polygon points="${p.join(' ')}"/>`;
-  };
+  // Dibujadas a partir de la imagen "Formas disponibles" de REC.
   const SILUETAS = {
     'redonda': '<circle cx="50" cy="50" r="42"/>',
-    'cuadrada': '<rect x="10" y="10" width="80" height="80" rx="5"/>',
-    'rectangular': '<rect x="4" y="22" width="92" height="56" rx="5"/>',
-    'gota': '<path d="M50 6C58 22 84 44 84 64a34 34 0 0 1-68 0C16 44 42 22 50 6Z"/>',
+    'cuadrada': '<rect x="9" y="9" width="82" height="82" rx="7"/>',
+    'rectangular': '<rect x="4" y="20" width="92" height="60" rx="7"/>',
+    'flor-abierta': flor(8, 16, 28),
+    'flor-cerrada': flor(18, 7.5, 36),
+    'cartel': '<path d="M27 8C40 3 60 3 73 8A19 19 0 0 0 92 27C97 40 97 60 92 73A19 19 0 0 0 73 92C60 97 40 97 27 92A19 19 0 0 0 8 73C3 60 3 40 8 27A19 19 0 0 0 27 8Z"/>',
+    'banderin-1': '<path d="M12 6H88V68L50 94L12 68Z"/>',
+    'gota': '<path d="M90 50V84a6 6 0 0 1-6 6H50A40 40 0 1 1 90 50Z"/>',
     'corazon': '<path d="M50 88C22 68 7 51 7 33a21 21 0 0 1 43-9 21 21 0 0 1 43 9c0 18-15 35-43 55Z"/>',
-    'estrella': estrella(),
-    'flor-abierta': flor(8, 15, 26),
-    'flor-cerrada': flor(10, 11, 32),
-    'banderin': '<path d="M18 8h64v84L50 72 18 92Z"/>',
-    'cartel': '<path d="M18 8h64l10 10v64l-10 10H18L8 82V18Z"/>'
+    'banderin-2': '<path d="M10 12H90V90L50 72L10 90Z"/>'
   };
   const COLOR_NIVEL = { bronce: '#9a6534', plata: '#5d6b78', oro: '#a8801c' };
 

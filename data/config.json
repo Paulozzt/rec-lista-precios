@@ -40,18 +40,6 @@
       "nombre": "Rectangular"
     },
     {
-      "id": "gota",
-      "nombre": "Gota"
-    },
-    {
-      "id": "corazon",
-      "nombre": "Corazón"
-    },
-    {
-      "id": "estrella",
-      "nombre": "Estrella"
-    },
-    {
       "id": "flor-abierta",
       "nombre": "Flor abierta"
     },
@@ -60,38 +48,53 @@
       "nombre": "Flor cerrada"
     },
     {
-      "id": "banderin",
-      "nombre": "Banderín"
+      "id": "cartel",
+      "nombre": "Cartel"
+    },
+    {
+      "id": "banderin-1",
+      "nombre": "Banderín 1"
+    },
+    {
+      "id": "gota",
+      "nombre": "Gota"
+    },
+    {
+      "id": "corazon",
+      "nombre": "Corazón"
+    },
+    {
+      "id": "banderin-2",
+      "nombre": "Banderín 2"
     }
   ],
   "galeria": [
     {
-      "src": "https://acdn-us.mitiendanube.com/stores/002/083/531/products/whatsapp-image-2026-06-10-at-13-23-183-37a9d38e9adb3ffebe17811089816996-1024-1024.webp",
-      "alt": "Bases de Rec Láser con logo grabado",
-      "texto": "Bases Rec Láser"
+      "src": "assets/fotos/estanterias.jpg",
+      "alt": "Estanterías del depósito con bases blancas y negras apiladas",
+      "texto": "Stock en el depósito"
     },
     {
-      "src": "https://images.unsplash.com/photo-1737008497788-0a78699b6f1f?auto=format&fit=crop&w=1100&q=70",
-      "alt": "Máquina láser cortando una placa",
-      "texto": "Corte láser"
+      "src": "assets/fotos/pilas-bases.jpg",
+      "alt": "Pilas de bases de MDF blancas y negras",
+      "texto": "Bases listas para enviar"
     },
     {
-      "src": "https://images.unsplash.com/photo-1779031242515-205111711b23?auto=format&fit=crop&w=1100&q=70",
-      "alt": "Carpintero trabajando la madera en el taller",
-      "texto": "Nuestro taller"
+      "src": "assets/fotos/deposito-rec.jpg",
+      "alt": "Bases embaladas frente al cartel de Rec Láser",
+      "texto": "Nuestra fábrica"
     },
     {
-      "src": "https://images.unsplash.com/photo-1659930087003-2d64e33181f7?auto=format&fit=crop&w=1100&q=70",
-      "alt": "Persona marcando una tabla de madera",
-      "texto": "Terminación a mano"
+      "src": "assets/fotos/bases-logo.jpg",
+      "alt": "Bases con logo grabado a láser para un cliente",
+      "texto": "Grabado de logo"
     },
     {
-      "src": "https://images.unsplash.com/photo-1766320635803-02dfecb383b3?auto=format&fit=crop&w=1100&q=70",
-      "alt": "Piezas de madera cortadas con láser",
-      "texto": "Precisión en cada pieza"
+      "src": "assets/fotos/pallets.jpg",
+      "alt": "Pallets de bases embalados para despacho",
+      "texto": "Envíos por pallet"
     }
   ],
-  "galeria_nota": "Fotos 2 a 5: de prueba, de Unsplash (licencia libre). Reemplazar por fotos reales de REC.",
   "pdf": {
     "titulo": "Lista de precios mayorista",
     "ubicacion": "Villa María, Córdoba",
