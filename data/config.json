@@ -37,7 +37,8 @@
     },
     {
       "id": "rectangular",
-      "nombre": "Rectangular"
+      "nombre": "Rectangular",
+      "detalle": "Blanco o negro"
     },
     {
       "id": "flor-abierta",
@@ -48,24 +49,12 @@
       "nombre": "Flor cerrada"
     },
     {
-      "id": "cartel",
-      "nombre": "Cartel"
-    },
-    {
-      "id": "banderin-1",
-      "nombre": "Banderín 1"
-    },
-    {
       "id": "gota",
       "nombre": "Gota"
     },
     {
       "id": "corazon",
       "nombre": "Corazón"
-    },
-    {
-      "id": "banderin-2",
-      "nombre": "Banderín 2"
     }
   ],
   "galeria": [

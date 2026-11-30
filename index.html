@@ -444,7 +444,7 @@
         <div class="img">${f.foto
           ? `<img src="${f.foto}" alt="Base ${f.nombre}" loading="lazy">`
           : `<svg class="negra" viewBox="0 0 100 100" aria-hidden="true"><g>${SILUETAS[f.id] || SILUETAS.redonda}</g></svg><svg class="blanca" viewBox="0 0 100 100" aria-hidden="true"><g>${SILUETAS[f.id] || SILUETAS.redonda}</g></svg>`}</div>
-        <div class="txt"><b>${f.nombre}</b><span>Blanco o negro · 10 a 45 cm</span></div>
+        <div class="txt"><b>${f.nombre}</b><span>${f.detalle || 'Blanco o negro · 10 a 45 cm'}</span></div>
       </article>`).join('');
   }
 
